@@ -17,14 +17,14 @@ namespace TelegramBotMenu
             Console.WriteLine("/exit - выйти из программы");
             Console.WriteLine();
 
-            // Основной цикл программы
+            
             bool isRunning = true;
             while (isRunning)
             {
                 Console.Write("Введите команду: ");
                 string input = Console.ReadLine();
 
-                // Обработка команд с помощью if-else (проще для понимания)
+               
                 if (input == "/start")
                 {
                     ProcessStartCommand();
@@ -51,11 +51,10 @@ namespace TelegramBotMenu
                     Console.WriteLine("Неизвестная команда. Используйте /help для списка команд.");
                 }
 
-                Console.WriteLine(); // Пустая строка для красоты
+                Console.WriteLine(); 
             }
         }
 
-        // Метод для обработки команды /start
         static void ProcessStartCommand()
         {
             Console.Write("Введите ваше имя: ");
@@ -72,18 +71,18 @@ namespace TelegramBotMenu
             }
         }
 
-        // Метод для обработки команды /help
+        
         static void ProcessHelpCommand()
         {
             Console.WriteLine("Справка по командам:");
             Console.WriteLine("/start - начать работу и ввести имя");
-            Console.WriteLine("/help - показать эту справку");
+            Console.WriteLine("/help - показать справку");
             Console.WriteLine("/info - показать информацию о программе");
             Console.WriteLine("/echo [текст] - повторить ваш текст (доступно после /start)");
             Console.WriteLine("/exit - выйти из программы");
         }
 
-        // Метод для обработки команды /info
+       
         static void ProcessInfoCommand()
         {
             Console.WriteLine("Версия программы: 1.0.0");
@@ -92,20 +91,20 @@ namespace TelegramBotMenu
             Console.WriteLine("Основа: Консольное приложение");
         }
 
-        // Метод для обработки команды /echo
+    
         static void ProcessEchoCommand(string fullCommand)
         {
-            // Проверяем, ввел ли пользователь имя через /start
+           
             if (string.IsNullOrEmpty(userName))
             {
                 Console.WriteLine("Сначала используйте команду /start, чтобы представиться!");
                 return;
             }
 
-            // Извлекаем текст после "/echo "
-            string echoText = fullCommand.Substring(6); // "/echo " имеет длину 6 символов
 
-            // Проверяем, есть ли текст после команды
+            string echoText = fullCommand.Substring(6); 
+
+            
             if (string.IsNullOrEmpty(echoText))
             {
                 Console.WriteLine($"{userName}, вы не ввели текст для повтора. Используйте: /echo [текст]");
